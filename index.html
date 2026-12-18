@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>澪標 · MIOTSUKUSHI — 水深184mの海底バー</title>
+<meta name="theme-color" content="#071919">
+<meta name="description" content="最終の連絡艇が出た、七区外港の夜。ブラウザで歩ける海底バー『澪標』。Explore an underwater bar, 184 metres below the surface.">
+<meta property="og:title" content="澪標 · MIOTSUKUSHI">
+<meta property="og:type" content="website">
+<meta property="og:description" content="次の船が来るまで、もう一杯。An underwater bar, 184 metres below the surface.">
+<meta property="og:image" content="./gallery/lounge.png">
+<meta property="og:image:alt" content="海底バーのカウンターと外港を望む窓 / The bar overlooking the harbour">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./play/icon.svg">
+<script>document.documentElement.lang = (navigator.language||"ja").startsWith("ja") ? "ja" : "en"</script>
+<style>
+*{box-sizing:border-box}
+html{background:#071919;color:#f4eedc;font:15px/1.6 Georgia,'Yu Mincho','Hiragino Mincho ProN','MS PMincho',serif;color-scheme:dark}
+body,h1,p{margin:0}
+:lang(ja) [data-en],:lang(en) [data-ja]{display:none}
+html:lang(en) #ja,html:lang(ja) #en{color:#a3b3ad}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:2px solid #f0cf8e;outline-offset:5px}
+button:hover{color:#f8cc80!important}
+body{--space:clamp(32px,5vw,105px);--base:clamp(24px,5vh,70px);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;padding:var(--base) var(--space);gap:36px}
+#scene,body:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:59% center}
+body:before{content:"";z-index:-1;background:linear-gradient(90deg,#041515f5,#051716ca 22%,#05171600 73%),linear-gradient(#020c10ac,transparent 23%,transparent 64%,#021015c9)}
+header,footer,.lang,.album,.launch,.name,.tools,.nav{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:20px}
+.name,.lang,.album,.num,.tools,.meta{font-family:Arial,'Yu Gothic',Meiryo,sans-serif;font-size:12px;letter-spacing:.12em}
+.name{gap:16px;letter-spacing:.19em;color:#eed4a3;font-family:Georgia,serif}
+.name svg{width:44px;height:42px}.lang button{padding:10px 8px;letter-spacing:.12em}
+.lang i,.num i{width:1px;height:11px;background:#d8bc824d;margin-inline:5px;display:inline-block;transform:rotate(21deg)}
+main{margin:auto 0;max-width:550px}
+h1 img{display:block;width:clamp(275px,30vw,435px);margin:0 0 0 -3.6%;height:auto}
+.copy{margin:18px 0 30px;padding-left:4px;font-size:clamp(17px,1.4vw,24px);letter-spacing:.13em;line-height:2.05;text-shadow:0 1px 8px #000}
+:lang(en) .copy{letter-spacing:.016em;line-height:1.75}
+.launch{gap:24px;flex-wrap:wrap;padding-left:4px}
+.go{color:#112623;background:#f4d59e;min-height:55px;min-width:224px;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:19px;font-size:15px;font-weight:bold;letter-spacing:.12em;border:1px solid #ffe5be;transition:.2s}
+.go:hover{background:#ffe7bd}.go svg{width:35px}
+.tools{gap:9px;letter-spacing:.08em;color:#e3e5d9;min-height:44px}
+.meta{font-size:12px;letter-spacing:.045em;color:#ccd4c7;margin:15px 0 0 5px}
+footer{border-top:1px solid #eed5a540;padding-top:17px;min-height:58px}
+.depth{font-size:12px;letter-spacing:.18em;color:#ebd8b2}.depth b{font-weight:400;letter-spacing:.04em;margin-left:6px;font-size:17px}
+.album{gap:26px;font-size:13px;font-weight:400;letter-spacing:.12em}.num{color:#d6bd92}.num i{margin:0 11px}
+.nav{gap:10px}.nav button{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ecddbc77;border-radius:50%;background:#06191655}
+.nav svg{width:17px;height:17px}.nav button:hover{border-color:currentColor}
+dialog{background:#0b2222;color:#f4eddf;border:1px solid #9f8d69;padding:28px 32px;max-width:min(428px,91vw);width:100%}
+dialog::backdrop{background:#030b0cba}dialog header{font-size:19px;color:#f0d29c;letter-spacing:.08em}
+dialog button{font-size:28px;width:36px}
+dl{margin:12px 0 19px;font:14px/1.6 Arial,'Yu Gothic',Meiryo,sans-serif}
+dl div{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #8e957c4d;padding:8px 0}
+dd{margin:0;color:#f0d29c}dialog p{font-size:13px;color:#d0d6c9;font-family:Arial,'Yu Gothic',Meiryo,sans-serif}
+@media(max-width:740px) and (orientation:portrait){
+body{--space:6vw;--base:24px;gap:23px;background:#061717}
+#scene{height:56%;object-position:62% center}
+body:before{background:linear-gradient(#021212b3,transparent 17%,transparent 30%,#061717 56%)}
+main{margin:auto 0 0;padding-top:24svh}
+.name{font-size:10px;gap:10px}.name svg{width:34px}
+h1 img{width:min(71vw,306px);margin-left:-5%}
+.copy{font-size:clamp(14px,4.2vw,18px);margin:4px 0 21px;letter-spacing:.06em;line-height:1.95}
+.launch{gap:clamp(12px,5vw,28px);flex-wrap:nowrap}.go{padding:12px 15px;min-height:49px;min-width:0;gap:17px;font-size:14px;letter-spacing:.05em}
+.tools{font-size:12px;letter-spacing:0;gap:6px}.meta{font-size:11px;letter-spacing:0}
+.depth{display:none}.album{width:100%;gap:11px;font-size:12px}.num{margin-left:auto}footer{padding-top:11px}.nav{gap:7px}
+}
+@media(max-height:570px) and (orientation:landscape){
+body{--base:13px;gap:5px}.name svg{height:29px}h1 img{width:180px;margin-left:-12px}.copy{font-size:14px;margin:2px 0 12px;line-height:1.6}
+.go{min-height:38px;min-width:160px;padding:7px 12px;font-size:13px}.meta{font-size:10px;margin-top:6px}footer{padding-top:5px;min-height:38px}.nav button{width:34px;height:34px}.album{gap:18px}
+}
+</style>
+</head>
+<body>
+<img id="scene" src="./gallery/lounge.png" width="1280" height="632" alt="七区外港を望むカウンター" fetchpriority="high">
+<header>
+<div class="name"><svg viewBox="0 0 62 50" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 37h10v-5h8v-4h7l2-12h4l2 12h7v4h8v5h10M22 16h18M31 2v14m-4-5 4-4 4 4-4 3zM21 5l4 7M41 5l-4 7M10 10l12 13M52 10 40 23M5 21l14 6M57 21l-14 6M10 41h42M17 45h28M28 50l3-2 3 2z"/></svg>PORT OF AMAYADORI</div>
+<div class="lang"><button id="ja" aria-label="日本語">JP</button><i></i><button id="en" aria-label="English">EN</button></div>
+</header>
+<main>
+<h1><img src="./play/assets/miotsukushi.webp" width="1774" height="887" alt="澪標 · MIOTSUKUSHI"></h1>
+<p class="copy"><span data-ja>最終の連絡艇が出て、七分。<br>次の船が来るまで、もう一杯。</span><span data-en>The last ferry left seven minutes ago.<br>One more drink while you wait?</span></p>
+<div class="launch">
+<a class="go" href="./play/"><span data-ja>ブラウザで遊ぶ</span><span data-en>Play in browser</span><svg viewBox="0 0 36 14" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 7h34L27 1M34 7l-7 6"/></svg></a>
+<button class="tools" id="help"><svg width="22" height="17" viewBox="0 0 22 17" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="2" width="20" height="13" rx="2"/><path d="M4 6h2m2 0h2m2 0h2m2 0h2M4 9h2m2 0h2m2 0h2m2 0h2M7 12h8"/></svg><span data-ja>操作方法</span><span data-en>Controls</span></button>
+</div>
+<p class="meta"><span data-ja>PC推奨　·　初回読み込み 約52 MB　·　音あり</span><span data-en>Desktop recommended · 52 MB · Japanese UI · Sound</span></p>
+</main>
+<footer>
+<div class="depth">SECTOR 07　 /　 DEPTH <b>184 m</b></div>
+<div class="album">
+<span id="caption" aria-live="polite">ラウンジ</span>
+<span class="num"><span id="current">01</span><i></i>04</span>
+<div class="nav"><button id="prev" aria-label="前の写真"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m13 3-7 7 7 7"/></svg></button>
+<button id="next" aria-label="次の写真"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m7 3 7 7-7 7"/></svg></button></div>
+</div>
+</footer>
+<dialog id="guide">
+<header><span data-ja>操作方法</span><span data-en>Controls</span><button autofocus aria-label="閉じる / Close">×</button></header>
+<dl>
+<div><dt><span data-ja>歩く</span><span data-en>Walk</span></dt><dd>W A S D</dd></div>
+<div><dt><span data-ja>見回す</span><span data-en>Look around</span></dt><dd><span data-ja>マウス</span><span data-en>Mouse</span></dd></div>
+<div><dt><span data-ja>座る・立つ</span><span data-en>Sit or stand</span></dt><dd>E</dd></div>
+<div><dt><span data-ja>視点を切り替える</span><span data-en>Change viewpoint</span></dt><dd>V</dd></div>
+<div><dt><span data-ja>写真を撮る</span><span data-en>Take a photo</span></dt><dd>P</dd></div>
+<div><dt><span data-ja>設定・一時停止</span><span data-en>Settings / Pause</span></dt><dd>Esc</dd></div>
+</dl>
+<p data-ja>PC版の Chrome または Edge を推奨します。読み込み後に「店内を歩く」を押してください。動作が重いときは設定の「描画」で「軽量」を選べます。</p>
+<p data-en>For best results use Chrome or Edge on a desktop with WebGL 2. Select 「店内を歩く」 to enter. For lower graphics settings, press Esc and select 「描画」, then 「軽量」 under 「プリセット」.</p>
+</dialog>
+<script>
+const byId=id=>document.getElementById(id),guide=byId('guide');
+const photos=[['lounge','ラウンジ','The lounge'],['harbour','窓辺の席','Harbour view'],['counter','カウンターの一杯','At the counter'],['lamp','酒棚の灯り','The back bar']];
+let pos=0,seq=0;
+function language(lang){
+ document.documentElement.lang=lang;
+ for(const id of ['ja','en'])byId(id).setAttribute('aria-pressed',String(lang===id));
+ byId('prev').ariaLabel=lang==='ja'?'前の写真':'Previous image';
+ byId('next').ariaLabel=lang==='ja'?'次の写真':'Next image';
+ const name=photos[pos][lang==='ja'?1:2];byId('caption').textContent=name;byId('scene').alt=name;
+}
+function move(n){
+ pos=(pos+n+photos.length)%photos.length;
+ const pic=new Image(),token=++seq;
+ pic.onload=()=>{if(seq===token){byId('scene').src=pic.src;byId('current').textContent='0'+(pos+1);language(document.documentElement.lang)}};
+ pic.src='./gallery/'+photos[pos][0]+'.png';
+}
+byId('prev').onclick=()=>move(-1);byId('next').onclick=()=>move(1);
+byId('ja').onclick=()=>language('ja');byId('en').onclick=()=>language('en');
+byId('help').onclick=()=>guide.showModal();guide.querySelector('button').onclick=()=>guide.close();
+addEventListener('keydown',e=>{if(!guide.open&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)});
+language(document.documentElement.lang);
+</script>
+</body></html>
