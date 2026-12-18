@@ -1,0 +1,27 @@
+MIOTSUKUSHI · 澪標
+
+Three.js r180. See ../vendor/Three-LICENSE.txt
+
+Textures and models from Poly Haven (CC0)
+https://polyhaven.com/license
+
+Wood Floor Worn - Dimitrios Savva
+https://polyhaven.com/a/wood_floor_worn
+
+Brown Leather - Rob Tuytel
+https://polyhaven.com/a/brown_leather
+
+Plastered Wall - Amal Kumar
+https://polyhaven.com/a/plastered_wall
+
+Walnut Veneer 02 - Jenelle van Heerden
+https://polyhaven.com/a/walnut_veneer_02
+
+Metal Stool 01 - Ulan Cabanilla
+https://polyhaven.com/a/metal_stool_01
+
+Modern Arm Chair 01 - Vibrant Nordic
+https://polyhaven.com/a/modern_arm_chair_01
+
+Coffee Table Round 01 - Ulan Cabanilla
+https://polyhaven.com/a/coffee_table_round_01
