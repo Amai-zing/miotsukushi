@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101415">
+  <meta name="description" content="水深184メートル。海底都市の七区外港に面した、夜更けのバー「澪標」を歩く。">
+  <title>澪標 — MIOTSUKUSHI / 18</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="optics.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","amy-gltf":"./vendor/loaders/GLTFLoader.js"}}</script>
+</head>
+<body>
+  <img hidden id="port-lettering" alt="" src="assets/port.webp">
+  <div id="scene" aria-label="海底バー「澪標」の店内"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="wordmark" href="#" aria-label="澪標　休憩する"><svg viewBox="0 0 62 56" width="55" height="50" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M2 37h10v-5h8v-4h7l2-12h4l2 12h7v4h8v5h10M22 16h18M31 2v14m-4-5 4-4 4 4-4 3zM21 5l4 7M41 5l-4 7M10 10l12 13M52 10 40 23M5 21l14 6M57 21l-14 6M10 41h42M17 45h28M28 50l3-2 3 2-3 2z"/></svg></a>
+    <div class="edition"><span>SECTOR 07　/　OUTER HARBOUR</span><small>海底都市　七区外港</small></div>
+  </header>
+
+  <main id="welcome" class="welcome">
+    <h1 aria-label="澪標"><img id="house-mark" src="assets/miotsukushi.webp" alt="澪標　MIOTSUKUSHI" width="1774" height="887"></h1>
+    <p class="intro">最後の連絡艇は、もう出たよ。<br>次の便まで、一杯どうだい。</p>
+    <div class="welcome-actions"><button id="start" class="primary" disabled>店内を準備しています<span class="button-line"></span></button><button id="title-settings" class="text-button">設定</button></div>
+    <div class="quick-controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 歩く</span><span>マウス 見回す</span><span><kbd>Esc</kbd> 休憩</span></div>
+    <p class="touch-intro">左側のパッドで移動 · 画面をスワイプして見回す</p>
+  </main>
+
+  <div id="loading" class="loading"><span class="loading-dot"></span><span id="loading-text">灯りをともしています…</span></div>
+  <div id="error" class="error-panel" hidden><h2>店内を読み込めませんでした</h2><p id="error-detail">再読み込みしてください。</p><button onclick="location.reload()" class="primary">もう一度試す</button></div>
+
+  <div id="hud" class="hud" hidden>
+    <div class="location"><span class="location-mark"></span><div><small>DEPTH　184 M</small><span id="location-name">ラウンジ</span></div></div>
+    <button id="pause" class="icon-button" aria-label="一時停止・設定"><span></span><span></span></button>
+    <button id="viewpoint" class="viewpoint-button" aria-label="次の視点スポットへ移動">視点移動 <kbd>V</kbd></button>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div id="interaction" class="interaction" hidden><kbd>E</kbd><span id="interaction-text">席に座る</span><button id="touch-interact" aria-label="席に座る">座る</button></div>
+    <div class="hud-controls"><span><kbd>WASD</kbd> 移動</span><span><kbd>V</kbd> 視点移動</span><span><kbd>H</kbd> 表示切替</span><span><kbd>Esc</kbd> 設定</span></div>
+    <div id="joystick" class="joystick" aria-label="移動パッド"><div id="joystick-knob"></div></div>
+  </div>
+
+  <aside id="fps-label" hidden></aside>
+  <section id="settings" hidden aria-label="画質と操作の設定">
+    <div class="opt-panel" role="dialog" aria-modal="true" aria-labelledby="opt-title">
+      <header class="opt-head">
+        <div><div class="opt-brand">MIOTSUKUSHI　/　18</div><h2 id="opt-title">光と画質</h2></div>
+        <button id="snapshot" title="画面を保存（P）"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8 Q2 6 4 6 H7 L9 3 H15 L17 6 H20 Q22 6 22 8 V18 Q22 20 20 20 H4 Q2 20 2 18Z"/><circle cx="12" cy="13" r="4"/></svg>撮影</button>
+        <button id="opt-close" aria-label="設定を閉じる">×</button>
+      </header>
+      <nav id="opt-tabs" aria-label="設定項目"></nav>
+      <div id="controls"></div>
+      <div id="video-tools">
+        <p class="note" id="resolution"></p>
+        <button class="minor" id="full">全画面にする</button>
+      </div>
+      <div id="move-tools"><div class="guides">
+        <p>WASD　移動　　マウス・矢印キー　見回す</p>
+        <p>V　視点移動　　E　座る・立つ　　H　表示切替</p>
+        <p>P　撮影　　Esc　設定を開く・閉じる</p>
+        <p>ドラッグでも見回せます。ホイールで前後移動。</p>
+      </div><button id="reset" class="minor">最初の位置に戻る</button></div>
+      <div id="share-box" hidden>
+        <h3>設定コード</h3>
+        <p class="note">コピーして好みの設定を共有できます。保存したコードを下の欄に貼り付けると、同じ調整を復元できます。</p>
+        <textarea rows="5" id="value-code" aria-label="設定コード" spellcheck="false"></textarea>
+        <div class="code-actions"><button id="copy-code">設定をコピー</button><button id="use-code">コードを適用</button></div>
+        <p id="share-message" role="status"></p>
+      </div>
+      <footer class="opt-bottom">
+        <p id="compare-note" hidden>開いた時点の設定を表示中</p>
+        <div class="opt-line"><label><input type="checkbox" id="freeze" checked> 時間を止める</label><button id="compare" aria-pressed="false">変更前を見る</button></div>
+        <div class="opt-line opt-links"><span id="save-indicator">自動保存</span><button id="defaults">初期値に戻す</button><button id="share">設定コード</button></div>
+        <button id="resume">探索に戻る</button>
+      </footer>
+    </div>
+  </section>
+
+  <footer id="footer"><span>MIOTSUKUSHI　／　18</span><span>DEPTH <i>—</i> 184 M</span></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script>
+  window.addEventListener('error',function(event){
+    if(document.body.dataset.ready==='true')return;
+    var panel=document.getElementById('error');
+    if(panel){panel.hidden=false;document.getElementById('error-detail').textContent='読み込みを完了できませんでした。WebGL 2 対応のブラウザで、もう一度お試しください。';document.getElementById('loading').hidden=true;}
+  },true);
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
